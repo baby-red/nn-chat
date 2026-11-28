@@ -2,10 +2,15 @@
 const http = require('node:http');
 const auth = require('http-auth');
 const router = require('./lib/router');
+const pug = require('pug');
+
+const canceled401Html = pug.renderFile('views/401.pug');
 
 const basic = auth.basic({
   realm: 'Enter username and password.',
-  file: './users.htpasswd'
+  file: './users.htpasswd',
+  msg401: canceled401Html,
+  contentType: 'text/html; charset=utf-8'
 });
 
 const server = http.createServer(basic.check((req, res) => {
